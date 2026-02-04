@@ -1,0 +1,167 @@
+// COLORS
+$bg-color: #0a0a0a;
+$secondary-bg-color: #0f0f0f;
+$light-gray-bg: #242424;
+
+$orange-button: #ff6d1f;
+$yellow-button: #fabb26;
+$green-button: #2aa321;
+
+$main-text: #ffffff;
+$yellow-text: #fabb26;
+$black-text: #000000;
+
+// TYPOGRAPHY
+$font-big-title: 'Roboto Condensed', sans-serif;
+$font-small-title: 'Roboto Condensed', sans-serif;
+$font-text: 'Arial', sans-serif;
+$font-read-more: 'Roboto Condensed', sans-serif;
+$font-button: 'Roboto Condensed', sans-serif;
+$font-order-now: 'Roboto Condensed', sans-serif;
+
+// FONT SIZES
+$size-big-title: 72px;
+$size-small-title: 36px;
+$size-text: 18px;
+$size-read-more: 12px;
+$size-button: 23px;
+$size-order-now: 18px;
+
+// FONT WEIGHTS
+$weight-black: 900;
+$weight-bold: 700;
+$weight-regular: 400;
+$weight-light: 300;
+
+// SPACING
+$spacing-xs: 8px;
+$spacing-sm: 16px;
+$spacing-md: 24px;
+$spacing-lg: 32px;
+$spacing-xl: 48px;
+$spacing-xxl: 64px;
+
+// TRANSITIONS
+$transition-fast: 0.2s ease;
+$transition-normal: 0.3s ease;
+$transition-slow: 0.5s ease;
+
+// BREAKPOINTS
+$breakpoint-mobile: 576px;
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 1024px;
+$breakpoint-large: 1440px;
+
+// MIXINS
+@mixin big-title {
+    font-family: $font-big-title;
+    font-weight: $weight-black;
+    font-size: $size-big-title;
+    line-height: 1.2;
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 48px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 36px;
+    }
+}
+
+@mixin small-title {
+    font-family: $font-small-title;
+    font-weight: $weight-light;
+    font-size: $size-small-title;
+    line-height: 1.3;
+
+    @media (max-width: $breakpoint-tablet) {
+        font-size: 28px;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 24px;
+    }
+}
+
+@mixin body-text {
+    font-family: $font-text;
+    font-weight: $weight-regular;
+    font-size: $size-text;
+    line-height: 1.6;
+
+    @media (max-width: $breakpoint-mobile) {
+        font-size: 16px;
+    }
+}
+
+@mixin button-style {
+    font-family: $font-button;
+    font-weight: $weight-bold;
+    font-size: $size-button;
+    padding: 12px 32px;
+    border: none;
+    cursor: pointer;
+    transition: all $transition-normal;
+    text-transform: uppercase;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    }
+}
+
+@mixin orange-button {
+    @include button-style;
+    background-color: $orange-button;
+    color: $main-text;
+
+    &:hover {
+        background-color: darken($orange-button, 10%);
+    }
+}
+
+@mixin yellow-button {
+    @include button-style;
+    background-color: $yellow-button;
+    color: $black-text;
+
+    &:hover {
+        background-color: darken($yellow-button, 10%);
+    }
+}
+
+@mixin green-button {
+    @include button-style;
+    background-color: $green-button;
+    color: $main-text;
+
+    &:hover {
+        background-color: darken($green-button, 10%);
+    }
+}
+
+@mixin container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 $spacing-lg;
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: 0 $spacing-md;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: 0 $spacing-sm;
+    }
+}
+
+@mixin section-spacing {
+    padding: $spacing-xxl 0;
+
+    @media (max-width: $breakpoint-tablet) {
+        padding: $spacing-xl 0;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        padding: $spacing-lg 0;
+    }
+}

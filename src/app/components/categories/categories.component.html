@@ -1,0 +1,27 @@
+<section class="categories">
+    <div class="container">
+        @if (!loading()) {
+        <div class="categories-grid">
+            @for (categorie of categories(); track categorie.id; let i = $index) {
+            <div class="category-card category-card-{{ getCategoryColor(i) }}">
+                <div class="category-icon">
+                    <img [src]="categorie.getPhotoUrl()" [alt]="categorie.nom">
+                </div>
+                <div class="category-info">
+                    <h3 class="category-title">{{ categorie.nom }}</h3>
+                    @if (categorie.sous_titre) {
+                    <p class="category-subtitle">{{ categorie.sous_titre }}</p>
+                    }
+                </div>
+            </div>
+            }
+        </div>
+        }
+
+        @if (loading()) {
+        <div class="loading">
+            <p>Chargement des catégories...</p>
+        </div>
+        }
+    </div>
+</section>

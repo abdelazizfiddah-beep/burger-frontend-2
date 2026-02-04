@@ -1,0 +1,81 @@
+<section class="contact" id="contact">
+    <div class="container">
+        <div class="contact-header">
+            <p class="contact-label">CONTACT US</p>
+            <h2 class="contact-title">
+                HAVE A <span class="text-yellow">#QUESTION?</span>
+            </h2>
+        </div>
+
+        <div class="contact-content">
+            <div class="contact-form-wrapper">
+                <h3 class="form-title">Ask us anything!</h3>
+
+                <form (ngSubmit)="onSubmit()" class="contact-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" [(ngModel)]="nom" name="nom" placeholder="Your Name"
+                                [class.error]="isFieldInvalid('nom')">
+                            @if (isFieldInvalid('nom')) {
+                            <span class="error-text">Le nom est requis</span>
+                            }
+                        </div>
+
+                        <div class="form-group">
+                            <input type="email" [(ngModel)]="email" name="email" placeholder="Your Email"
+                                [class.error]="isFieldInvalid('email')">
+                            @if (isFieldInvalid('email')) {
+                            <span class="error-text">Email invalide</span>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <textarea [(ngModel)]="message" name="message" rows="6" placeholder="Your Message"
+                            [class.error]="isFieldInvalid('message')"></textarea>
+                        @if (isFieldInvalid('message')) {
+                        <span class="error-text">Message requis (min. 10 caractères)</span>
+                        }
+                    </div>
+
+                    <button type="submit" class="btn-send" [disabled]="loading()">
+                        {{ loading() ? 'ENVOI...' : 'SEND' }}
+                    </button>
+
+                    @if (successMessage()) {
+                    <div class="success-message">
+                        {{ successMessage() }}
+                    </div>
+                    }
+
+                    @if (errorMessage()) {
+                    <div class="error-message">
+                        {{ errorMessage() }}
+                    </div>
+                    }
+                </form>
+            </div>
+
+            <div class="contact-info">
+                <h3 class="info-title">Our contact info</h3>
+
+                <div class="info-item">
+                    <strong>Email:</strong>
+                    <p>contact&#64;burgerrestaurant.com</p>
+                </div>
+
+                <div class="info-item">
+                    <strong>Phone:</strong>
+                    <p>+33 1 23 45 67 89</p>
+                </div>
+
+                <div class="info-item">
+                    <strong>Open Hours:</strong>
+                    <p>Mon-Sun: 11:00 - 23:00</p>
+                    <p>Fri-Sat: 11:00 - 01:00</p>
+                    <p class="closed">Closed: On Sunday!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

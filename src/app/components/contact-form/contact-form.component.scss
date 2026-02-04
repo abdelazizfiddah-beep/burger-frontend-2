@@ -1,0 +1,167 @@
+@use '../../styles/variables' as *;
+
+.contact {
+    @include section-spacing;
+    background-color: $bg-color;
+
+    .contact-header {
+        text-align: center;
+        margin-bottom: $spacing-xxl;
+
+        .contact-label {
+            font-family: $font-read-more;
+            font-size: $size-read-more;
+            color: $yellow-text;
+            letter-spacing: 2px;
+            margin-bottom: $spacing-sm;
+        }
+
+        .contact-title {
+            @include big-title;
+            font-size: 56px;
+        }
+    }
+
+    .contact-content {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: $spacing-xxl;
+        max-width: 1200px;
+        margin: 0 auto;
+
+        @media (max-width: $breakpoint-tablet) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .contact-form-wrapper {
+        background-color: $light-gray-bg;
+        padding: $spacing-xl;
+        border-radius: 15px;
+
+        .form-title {
+            @include small-title;
+            font-size: 28px;
+            margin-bottom: $spacing-lg;
+            color: $yellow-text;
+        }
+
+        .contact-form {
+            .form-row {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: $spacing-md;
+
+                @media (max-width: $breakpoint-mobile) {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            .form-group {
+                margin-bottom: $spacing-md;
+
+                input,
+                textarea {
+                    width: 100%;
+                    padding: 15px;
+                    background-color: $secondary-bg-color;
+                    border: 2px solid transparent;
+                    border-radius: 8px;
+                    color: $main-text;
+                    font-family: $font-text;
+                    font-size: 16px;
+                    transition: all $transition-fast;
+
+                    &::placeholder {
+                        color: rgba($main-text, 0.5);
+                    }
+
+                    &:focus {
+                        outline: none;
+                        border-color: $orange-button;
+                    }
+
+                    &.error {
+                        border-color: #ff4444;
+                    }
+                }
+
+                textarea {
+                    resize: vertical;
+                }
+
+                .error-text {
+                    display: block;
+                    color: #ff4444;
+                    font-size: 12px;
+                    margin-top: 5px;
+                }
+            }
+
+            .btn-send {
+                @include orange-button;
+                width: 100%;
+                margin-top: $spacing-md;
+
+                &:disabled {
+                    opacity: 0.6;
+                    cursor: not-allowed;
+                }
+            }
+
+            .success-message {
+                margin-top: $spacing-md;
+                padding: $spacing-md;
+                background-color: rgba($green-button, 0.2);
+                border: 1px solid $green-button;
+                border-radius: 8px;
+                color: $green-button;
+                text-align: center;
+            }
+
+            .error-message {
+                margin-top: $spacing-md;
+                padding: $spacing-md;
+                background-color: rgba(#ff4444, 0.2);
+                border: 1px solid #ff4444;
+                border-radius: 8px;
+                color: #ff4444;
+                text-align: center;
+            }
+        }
+    }
+
+    .contact-info {
+        .info-title {
+            @include small-title;
+            font-size: 28px;
+            margin-bottom: $spacing-lg;
+            color: $yellow-text;
+        }
+
+        .info-item {
+            margin-bottom: $spacing-lg;
+
+            strong {
+                font-family: $font-big-title;
+                font-weight: $weight-bold;
+                font-size: 18px;
+                color: $main-text;
+                display: block;
+                margin-bottom: $spacing-xs;
+            }
+
+            p {
+                @include body-text;
+                font-size: 16px;
+                color: rgba($main-text, 0.8);
+                margin: 5px 0;
+
+                &.closed {
+                    color: $orange-button;
+                    font-weight: bold;
+                }
+            }
+        }
+    }
+}

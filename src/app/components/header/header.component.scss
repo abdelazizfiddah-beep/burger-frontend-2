@@ -1,0 +1,109 @@
+@use '../../styles/variables' as *;
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba($bg-color, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    padding: $spacing-sm 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+
+    .header-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: $spacing-lg;
+    }
+
+    .logo {
+        img {
+            height: 50px;
+
+            @media (max-width: $breakpoint-mobile) {
+                height: 40px;
+            }
+        }
+    }
+
+    .nav {
+        display: flex;
+        gap: $spacing-lg;
+
+        @media (max-width: $breakpoint-desktop) {
+            position: fixed;
+            top: 70px;
+            left: -100%;
+            width: 100%;
+            height: calc(100vh - 70px);
+            background-color: $secondary-bg-color;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: left $transition-normal;
+
+            &.active {
+                left: 0;
+            }
+        }
+
+        .nav-link {
+            @include body-text;
+            color: $main-text;
+            font-weight: $weight-bold;
+            cursor: pointer;
+            position: relative;
+            transition: color $transition-fast;
+
+            &::after {
+                content: '';
+                position: absolute;
+                bottom: -5px;
+                left: 0;
+                width: 0;
+                height: 2px;
+                background-color: $orange-button;
+                transition: width $transition-normal;
+            }
+
+            &:hover {
+                color: $orange-button;
+
+                &::after {
+                    width: 100%;
+                }
+            }
+
+            @media (max-width: $breakpoint-desktop) {
+                font-size: 24px;
+                padding: $spacing-md;
+            }
+        }
+    }
+
+    .btn-order {
+        @media (max-width: $breakpoint-desktop) {
+            display: none;
+        }
+    }
+
+    .menu-toggle {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+
+        @media (max-width: $breakpoint-desktop) {
+            display: flex;
+        }
+
+        span {
+            width: 30px;
+            height: 3px;
+            background-color: $main-text;
+            transition: all $transition-fast;
+        }
+    }
+}

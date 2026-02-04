@@ -1,0 +1,67 @@
+@use '../../styles/variables' as *;
+
+.hot-deal {
+    @include section-spacing;
+    background: linear-gradient(135deg, $bg-color 0%, $secondary-bg-color 100%);
+
+    .hot-deal-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: $spacing-xxl;
+
+        @media (max-width: $breakpoint-tablet) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .hot-deal-text {
+        .deal-label {
+            font-family: $font-read-more;
+            font-size: $size-read-more;
+            color: $yellow-text;
+            letter-spacing: 2px;
+            margin-bottom: $spacing-sm;
+        }
+
+        .deal-title {
+            @include big-title;
+            font-size: 56px;
+            margin-bottom: $spacing-lg;
+
+            @media (max-width: $breakpoint-mobile) {
+                font-size: 42px;
+            }
+        }
+
+        .deal-description {
+            @include body-text;
+            color: rgba($main-text, 0.8);
+            line-height: 1.8;
+        }
+    }
+
+    .hot-deal-image {
+        display: flex;
+        justify-content: center;
+
+        img {
+            max-width: 500px;
+            width: 100%;
+            filter: drop-shadow(0 20px 40px rgba($orange-button, 0.3));
+            animation: float 3s ease-in-out infinite;
+        }
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}

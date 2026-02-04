@@ -1,0 +1,109 @@
+/* You can add global styles to this file, and also import other style files */
+@use 'app/styles/variables' as *;
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700;900&display=swap');
+@import 'swiper/css';
+@import 'swiper/css/navigation';
+@import 'swiper/css/pagination';
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: $font-text;
+    background-color: $bg-color;
+    color: $main-text;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.container {
+    @include container;
+}
+
+.section {
+    @include section-spacing;
+}
+
+// Utility classes
+.text-center {
+    text-align: center;
+}
+
+.text-yellow {
+    color: $yellow-text;
+}
+
+.bg-secondary {
+    background-color: $secondary-bg-color;
+}
+
+.bg-light-gray {
+    background-color: $light-gray-bg;
+}
+
+// Button classes
+.btn-orange {
+    @include orange-button;
+}
+
+.btn-yellow {
+    @include yellow-button;
+}
+
+.btn-green {
+    @include green-button;
+}
+
+// Typography classes
+.big-title {
+    @include big-title;
+}
+
+.small-title {
+    @include small-title;
+}
+
+.body-text {
+    @include body-text;
+}
+
+// Scrollbar
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: $secondary-bg-color;
+}
+
+::-webkit-scrollbar-thumb {
+    background: $orange-button;
+    border-radius: 5px;
+
+    &:hover {
+        background: darken($orange-button, 10%);
+    }
+}

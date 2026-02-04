@@ -1,0 +1,26 @@
+<section class="video-section">
+    <div class="video-overlay"></div>
+
+    @if (!showVideo()) {
+    <div class="video-content">
+        <div class="play-button" (click)="playVideo()">
+            <svg width="80" height="80" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="38" stroke="#fff" stroke-width="2" fill="rgba(255, 109, 31, 0.8)" />
+                <polygon points="30,25 30,55 55,40" fill="#fff" />
+            </svg>
+        </div>
+    </div>
+    }
+
+    @if (showVideo()) {
+    <div class="video-modal" (click)="closeVideo()">
+        <div class="video-wrapper" (click)="$event.stopPropagation()">
+            <button class="close-button" (click)="closeVideo()">✕</button>
+            <iframe [src]="videoUrl" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+    }
+</section>

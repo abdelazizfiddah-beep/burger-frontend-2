@@ -1,0 +1,48 @@
+@use '../../styles/variables' as *;
+
+.about {
+    @include section-spacing;
+    background-color: $secondary-bg-color;
+
+    .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: $spacing-xxl;
+
+        @media (max-width: $breakpoint-tablet) {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+    }
+
+    .about-image {
+        img {
+            max-width: 500px;
+            width: 100%;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
+        }
+    }
+
+    .about-text {
+        .about-label {
+            font-family: $font-read-more;
+            font-size: $size-read-more;
+            color: $yellow-text;
+            letter-spacing: 2px;
+            margin-bottom: $spacing-sm;
+        }
+
+        .about-title {
+            @include big-title;
+            font-size: 48px;
+            margin-bottom: $spacing-lg;
+        }
+
+        .about-description {
+            @include body-text;
+            color: rgba($main-text, 0.8);
+            line-height: 1.8;
+        }
+    }
+}

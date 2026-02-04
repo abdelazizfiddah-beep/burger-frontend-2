@@ -1,0 +1,25 @@
+<header class="header">
+    <div class="container">
+        <div class="header-content">
+            <div class="logo">
+                <img src="assets/images/logo.png" alt="Burger Logo">
+            </div>
+
+            <nav class="nav" [class.active]="menuOpen()">
+                <a (click)="scrollToSection('home')" class="nav-link">HOME</a>
+                <a (click)="scrollToSection('about')" class="nav-link">ABOUT</a>
+                <a (click)="scrollToSection('menu')" class="nav-link">OUR MENU</a>
+                <a (click)="scrollToSection('deals')" class="nav-link">HOT DEALS</a>
+                <a (click)="scrollToSection('contact')" class="nav-link">CONTACT US</a>
+            </nav>
+
+            <button class="btn-order btn-yellow" (click)="scrollToSection('menu')">ORDER NOW</button>
+
+            <div class="menu-toggle" (click)="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+</header>

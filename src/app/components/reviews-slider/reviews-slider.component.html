@@ -1,0 +1,52 @@
+<section class="reviews">
+    <div class="container">
+        <div class="reviews-header">
+            <p class="reviews-label">REVIEWS</p>
+            <h2 class="reviews-title">
+                WHAT OUR <span class="text-yellow">#CLIENTS</span> SAY
+            </h2>
+        </div>
+
+        @if (!loading() && avis().length > 0) {
+        <div class="reviews-content">
+            <div class="swiper reviews-swiper">
+                <div class="swiper-wrapper">
+                    @for (review of avis(); track review.id) {
+                    <div class="swiper-slide">
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="review-avatar">
+                                    <img [src]="review.getPhotoUrl()" [alt]="review.getFullName()">
+                                </div>
+                                <div class="review-info">
+                                    <h3 class="review-name">{{ review.getFullName() }}</h3>
+                                    <div class="review-stars">
+                                        @for (star of review.getStars(); track $index) {
+                                        <span class="star" [class.active]="star">★</span>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="review-body">
+                                <p class="review-text">{{ review.commentaire }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    }
+                </div>
+
+                <!-- FLÈCHES ICI -->
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+        }
+
+        @if (loading()) {
+        <div class="loading">
+            <p>Chargement des avis...</p>
+        </div>
+        }
+    </div>
+</section>

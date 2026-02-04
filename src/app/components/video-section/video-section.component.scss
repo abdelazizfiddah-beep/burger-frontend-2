@@ -1,0 +1,100 @@
+@use '../../styles/variables' as *;
+
+.video-section {
+    height: 600px;
+    background-image: url('/assets/images/video-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    @media (max-width: $breakpoint-tablet) {
+        height: 400px;
+        background-attachment: scroll;
+    }
+
+    .video-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba($bg-color, 0.7);
+    }
+
+    .video-content {
+        position: relative;
+        z-index: 1;
+
+        .play-button {
+            cursor: pointer;
+            transition: all $transition-normal;
+            animation: pulse 2s infinite;
+
+            &:hover {
+                transform: scale(1.1);
+            }
+
+            svg {
+                filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+            }
+        }
+    }
+
+    .video-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.9);
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: $spacing-lg;
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            aspect-ratio: 16 / 9;
+
+            .close-button {
+                position: absolute;
+                top: -40px;
+                right: 0;
+                background: none;
+                border: none;
+                color: $main-text;
+                font-size: 32px;
+                cursor: pointer;
+                transition: color $transition-fast;
+
+                &:hover {
+                    color: $orange-button;
+                }
+            }
+
+            iframe {
+                width: 100%;
+                height: 100%;
+            }
+        }
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}

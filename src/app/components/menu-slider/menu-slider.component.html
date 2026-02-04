@@ -1,0 +1,47 @@
+<section class="menu" id="menu">
+    <div class="container">
+        <div class="menu-header">
+            <p class="menu-label">MENU</p>
+            <h2 class="menu-title">
+                OUR <span class="text-yellow">#DELICIOUS</span> BURGERS
+            </h2>
+        </div>
+
+        @if (!loading() && burgers().length > 0) {
+        <div class="menu-content">
+            <div class="swiper burger-swiper">
+                <div class="swiper-wrapper">
+                    @for (burger of burgers(); track burger.id) {
+                    <div class="swiper-slide">
+                        <div class="burger-card">
+                            <div class="burger-image">
+                                <img [src]="burger.getPhotoUrl()" [alt]="burger.nom">
+                            </div>
+                            <div class="burger-info">
+                                <h3 class="burger-name">{{ burger.nom }}</h3>
+                                <p class="burger-description">{{ burger.description }}</p>
+                                <button class="btn-order">ORDER NOW</button>
+                            </div>
+                        </div>
+                    </div>
+                    }
+                </div>
+
+                <!-- FLÈCHES ICI -->
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+            </div>
+        </div>
+        }
+
+        @if (loading()) {
+        <div class="loading">
+            <p>Chargement du menu...</p>
+        </div>
+        }
+
+        <div class="view-all">
+            <button class="btn-orange">VIEW MORE</button>
+        </div>
+    </div>
+</section>
