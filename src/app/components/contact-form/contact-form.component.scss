@@ -2,7 +2,13 @@
 
 .contact {
     @include section-spacing;
-    background-color: $bg-color;
+    background-color: $bg-color; // même fond que la page
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 $spacing-md;
+    }
 
     .contact-header {
         text-align: center;
@@ -24,20 +30,23 @@
 
     .contact-content {
         display: grid;
-        grid-template-columns: 2fr 1fr;
+        grid-template-columns: 2fr 1fr; // form + infos
         gap: $spacing-xxl;
-        max-width: 1200px;
-        margin: 0 auto;
+        align-items: flex-start;
 
         @media (max-width: $breakpoint-tablet) {
             grid-template-columns: 1fr;
         }
     }
 
+    /* === Bloc formulaire === */
     .contact-form-wrapper {
-        background-color: $light-gray-bg;
+        background-color: $bg-color; // fond noir comme la page
         padding: $spacing-xl;
         border-radius: 15px;
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
 
         .form-title {
             @include small-title;
@@ -64,7 +73,7 @@
                 textarea {
                     width: 100%;
                     padding: 15px;
-                    background-color: $secondary-bg-color;
+                    background-color: $secondary-bg-color; // gris pour les zones à remplir
                     border: 2px solid transparent;
                     border-radius: 8px;
                     color: $main-text;
@@ -98,10 +107,17 @@
                 }
             }
 
+            .form-actions {
+                display: flex;
+                justify-content: flex-start; // bouton aligné à GAUCHE
+                margin-top: $spacing-md;
+            }
+
             .btn-send {
                 @include orange-button;
-                width: 100%;
-                margin-top: $spacing-md;
+                width: 33.333%; // ~ 1/3 de la largeur du formulaire
+                min-width: 160px;
+                text-align: center;
 
                 &:disabled {
                     opacity: 0.6;
@@ -131,6 +147,7 @@
         }
     }
 
+    /* === Bloc infos === */
     .contact-info {
         .info-title {
             @include small-title;

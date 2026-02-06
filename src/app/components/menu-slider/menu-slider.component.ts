@@ -56,8 +56,9 @@ export class MenuSliderComponent implements OnInit, AfterViewInit {
             spaceBetween: 30,
             loop: true,
             navigation: {
-                nextEl: '.burger-swiper .swiper-button-next',
-                prevEl: '.burger-swiper .swiper-button-prev',
+                prevEl: '.nav-arrow-prev',
+                nextEl: '.nav-arrow-next',
+
             },
             breakpoints: {
                 640: {

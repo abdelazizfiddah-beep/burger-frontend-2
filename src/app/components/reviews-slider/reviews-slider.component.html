@@ -2,43 +2,59 @@
     <div class="container">
         <div class="reviews-header">
             <p class="reviews-label">REVIEWS</p>
-            <h2 class="reviews-title">
+            <h2 class="reviews-title section-title">
                 WHAT OUR <span class="text-yellow">#CLIENTS</span> SAY
             </h2>
+
         </div>
 
         @if (!loading() && avis().length > 0) {
         <div class="reviews-content">
-            <div class="swiper reviews-swiper">
-                <div class="swiper-wrapper">
-                    @for (review of avis(); track review.id) {
-                    <div class="swiper-slide">
-                        <div class="review-card">
-                            <div class="review-header">
-                                <div class="review-avatar">
-                                    <img [src]="review.getPhotoUrl()" [alt]="review.getFullName()">
-                                </div>
-                                <div class="review-info">
-                                    <h3 class="review-name">{{ review.getFullName() }}</h3>
-                                    <div class="review-stars">
-                                        @for (star of review.getStars(); track $index) {
-                                        <span class="star" [class.active]="star">★</span>
-                                        }
+            <div class="reviews-slider-container">
+                <!-- Flèche gauche -->
+                <button class="nav-arrow nav-arrow-prev" type="button">
+                    >
+                </button>
+
+                <!-- Slider Swiper -->
+                <div class="swiper reviews-swiper">
+                    <div class="swiper-wrapper">
+                        @for (review of avis(); track review.id) {
+                        <div class="swiper-slide">
+                            <div class="review-card">
+                                <div class="review-header">
+                                    <div class="review-avatar">
+                                        <img [src]="review.getPhotoUrl()" [alt]="review.getFullName()" />
+                                    </div>
+                                    <div class="review-info">
+                                        <h3 class="review-name">
+                                            {{ review.getFullName() }}
+                                        </h3>
+                                        <div class="review-stars">
+                                            @for (star of review.getStars(); track $index) {
+                                            <span class="star" [class.active]="star">★</span>
+                                            }
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="review-body">
-                                <p class="review-text">{{ review.commentaire }}</p>
+                                <div class="review-body">
+                                    <p class="review-text">
+                                        {{ review.commentaire }}
+                                    </p>
+                                </div>
                             </div>
                         </div>
+                        }
                     </div>
-                    }
+
+                    <!-- Pagination -->
+                    <div class="swiper-pagination"></div>
                 </div>
 
-                <!-- FLÈCHES ICI -->
-                <div class="swiper-button-prev"></div>
-                <div class="swiper-button-next"></div>
-                <div class="swiper-pagination"></div>
+                <!-- Flèche droite -->
+                <button class="nav-arrow nav-arrow-next" type="button">
+                    >
+                </button>
             </div>
         </div>
         }

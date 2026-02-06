@@ -1,4 +1,10 @@
-import { Component, OnInit, AfterViewInit, signal, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import {
+    Component,
+    OnInit,
+    AfterViewInit,
+    signal,
+    CUSTOM_ELEMENTS_SCHEMA,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AvisService } from '../../services/avis.service';
 import { AvisModel } from '../../models/avis.model';
@@ -11,7 +17,7 @@ import { Navigation, Pagination, Autoplay } from 'swiper/modules';
     imports: [CommonModule],
     schemas: [CUSTOM_ELEMENTS_SCHEMA],
     templateUrl: './reviews-slider.component.html',
-    styleUrl: './reviews-slider.component.scss'
+    styleUrl: './reviews-slider.component.scss',
 })
 export class ReviewsSliderComponent implements OnInit, AfterViewInit {
     avis = signal<AvisModel[]>([]);
@@ -38,7 +44,7 @@ export class ReviewsSliderComponent implements OnInit, AfterViewInit {
             error: (error) => {
                 console.error('Error loading reviews:', error);
                 this.loading.set(false);
-            }
+            },
         });
     }
 
@@ -64,8 +70,8 @@ export class ReviewsSliderComponent implements OnInit, AfterViewInit {
                 clickable: true,
             },
             navigation: {
-                nextEl: '.reviews-swiper .swiper-button-next',
-                prevEl: '.reviews-swiper .swiper-button-prev',
+                nextEl: '.nav-arrow-next',
+                prevEl: '.nav-arrow-prev',
             },
         });
 

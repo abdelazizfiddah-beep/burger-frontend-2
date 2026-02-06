@@ -12,6 +12,7 @@ import { NewsletterModel } from '../../models/newsletter.model';
     styleUrl: './footer.component.scss'
 })
 export class FooterComponent {
+    // Signal qui contient la valeur de l'email
     email = signal('');
     submitted = signal(false);
     loading = signal(false);
@@ -28,19 +29,19 @@ export class FooterComponent {
         });
 
         if (!newsletter.isValid()) {
+            this.message.set(newsletter.getErrorMessage() ?? 'Email invalide');
             return;
         }
 
         this.loading.set(true);
 
         this.newsletterService.subscribe(newsletter).subscribe({
-            next: () => {
-                this.message.set('Inscription réussie ! Merci de vous être abonné.');
+            next: (res) => {
+                this.message.set(res?.message || 'Inscription réussie ! Merci de vous être abonné.');
                 this.email.set('');
                 this.submitted.set(false);
                 this.loading.set(false);
 
-                // Renvoyer à l'accueil après 2 secondes
                 setTimeout(() => {
                     this.scrollToTop();
                 }, 2000);

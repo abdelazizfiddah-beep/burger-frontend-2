@@ -2,7 +2,7 @@
     <div class="container">
         <div class="contact-header">
             <p class="contact-label">CONTACT US</p>
-            <h2 class="contact-title">
+            <h2 class="contact-title section-title section-title--top-only">
                 HAVE A <span class="text-yellow">#QUESTION?</span>
             </h2>
         </div>
@@ -15,7 +15,7 @@
                     <div class="form-row">
                         <div class="form-group">
                             <input type="text" [(ngModel)]="nom" name="nom" placeholder="Your Name"
-                                [class.error]="isFieldInvalid('nom')">
+                                [class.error]="isFieldInvalid('nom')" />
                             @if (isFieldInvalid('nom')) {
                             <span class="error-text">Le nom est requis</span>
                             }
@@ -23,7 +23,7 @@
 
                         <div class="form-group">
                             <input type="email" [(ngModel)]="email" name="email" placeholder="Your Email"
-                                [class.error]="isFieldInvalid('email')">
+                                [class.error]="isFieldInvalid('email')" />
                             @if (isFieldInvalid('email')) {
                             <span class="error-text">Email invalide</span>
                             }
@@ -38,9 +38,11 @@
                         }
                     </div>
 
-                    <button type="submit" class="btn-send" [disabled]="loading()">
-                        {{ loading() ? 'ENVOI...' : 'SEND' }}
-                    </button>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-send" [disabled]="loading()">
+                            {{ loading() ? 'ENVOI...' : 'SEND' }}
+                        </button>
+                    </div>
 
                     @if (successMessage()) {
                     <div class="success-message">
